@@ -1,0 +1,114 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # User Service Routes
+        - id: userservice
+          uri: lb://userservice
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Patient Service Routes
+        - id: patientservice
+          uri: lb://patientservice
+          predicates:
+            - Path=/api/patients/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Doctor Service Routes
+        - id: doctorservice
+          uri: lb://doctorservice
+          predicates:
+            - Path=/api/doctors/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Appointment Service Routes
+        - id: appointmentservice
+          uri: lb://appointmentservice
+          predicates:
+            - Path=/api/appointments/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Report Service Routes
+        - id: reportservice
+          uri: lb://reportservice
+          predicates:
+            - Path=/api/reports/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Notification Service Routes
+        - id: notificationservice
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+        # Notification Service WebSocket
+        - id: notification-websocket
+          uri: lb://notification-service
+          predicates:
+            - Path=/ws/**
+          filters:
+            - StripPrefix=0
+            - RemoveRequestHeader=X-Forwarded-Host
+            - RemoveRequestHeader=X-Forwarded-Proto
+            - RemoveRequestHeader=X-Forwarded-Port
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://ec2-13-51-107-50.eu-north-1.compute.amazonaws.com:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,routes
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.netflix.eureka: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
