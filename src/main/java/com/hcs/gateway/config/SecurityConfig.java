@@ -43,7 +43,9 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://localhost:3000",
                 "http://localhost:3001",
-                "http://localhost:4200"
+                "http://localhost:4200",
+                "https://main.d2dlsaj72ags7n.amplifyapp.com",  // AWS Amplify frontend
+                "https://d2dlsaj72ags7n.amplifyapp.com"         // Amplify domain without subdomain
         ));
 
         // Set allowed methods
